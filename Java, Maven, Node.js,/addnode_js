@@ -1,0 +1,12 @@
+#!/usr/bin/bash
+
+set -euo pipefail
+
+curl -O https://nodejs.org/dist/v26.15.1/node-v26.15.1-linux-x64.tar.xz
+
+tar -xf node-v26.15.1-linux-x64.tar.xz
+
+mv node-v26.15.1-linux-x64/ /opt/
+
+cp node_js.sh /etc/profile.d/
+
