@@ -7,6 +7,7 @@ Wants=network-online.target
 User=rocky
 Group=rocky
 ExecStart=/opt/jdk-27.0.1.1/bin/java --enable-native-access=ALL-UNNAMED -Dlogback.configurationFile=/opt/myapplicationserver/cfg/logback.xml -cp "/opt/myapplicationserver/lib/*" com.mycompany.myapplicationserver.MyApplicationServer /opt/myapplicationserver/pub/ 0.0.0.0 1210
+ExecStop=/bin/kill -s SIGINT $MAINPID
 
 [Install]
 WantedBy=multi-user.target
