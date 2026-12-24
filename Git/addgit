@@ -2,5 +2,5 @@
 
 set -euo pipefail
 
-dnf install git
+dnf install -y git
 
