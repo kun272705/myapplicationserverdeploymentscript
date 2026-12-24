@@ -1,0 +1,14 @@
+#!/bin/bash
+
+set -euo pipefail
+
+cp myapplicationserver.service /usr/lib/systemd/system/
+
+systemctl daemon-reload
+
+systemctl start myapplicationserver
+
+systemctl enable myapplicationserver
+
+systemctl status myapplicationserver
+
