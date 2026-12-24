@@ -6,7 +6,8 @@ Wants=network-online.target
 [Service]
 User=rocky
 Group=rocky
-ExecStart=/opt/jdk-27.0.1.1/bin/java --enable-native-access=ALL-UNNAMED -Dlogback.configurationFile=/opt/myapplicationserver/cfg/logback.xml -cp "/opt/myapplicationserver/lib/*" com.mycompany.myapplicationserver.MyApplicationServer /opt/myapplicationserver/pub/ 0.0.0.0 1210
+WorkingDirectory=/opt/myapplicationserver/
+ExecStart=/opt/jdk-27.0.1.1/bin/java --enable-native-access=ALL-UNNAMED -Dlogback.configurationFile=dst/cfg/logback.xml -cp "dst/lib/*" com.mycompany.myapplicationserver.MyApplicationServer dst/pub/ 0.0.0.0 1210
 ExecStop=/bin/kill -s SIGINT $MAINPID
 
 [Install]
